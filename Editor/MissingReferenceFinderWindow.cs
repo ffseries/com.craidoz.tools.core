@@ -111,8 +111,7 @@ namespace Craidoz.Tools.Core.Editor
                                     continue;
                                 }
 
-                                if (iterator.objectReferenceValue == null &&
-                                    iterator.objectReferenceInstanceIDValue != 0)
+                                if (IsMissingReference(iterator))
                                 {
                                     results.Add(new MissingRefEntry
                                     {
@@ -128,6 +127,17 @@ namespace Craidoz.Tools.Core.Editor
             }
 
             SetStatus($"Found {results.Count} missing reference(s).", MessageType.Info);
+        }
+
+        private static bool IsMissingReference(SerializedProperty property)
+        {
+#if UNITY_6000_4_OR_NEWER
+            return property.objectReferenceValue == null &&
+                   property.objectReferenceEntityIdValue != EntityId.None;
+#else
+            return property.objectReferenceValue == null &&
+                   property.objectReferenceInstanceIDValue != 0;
+#endif
         }
 
         private static IEnumerable<GameObject> EnumerateHierarchy(GameObject root)

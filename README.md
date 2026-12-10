@@ -2,7 +2,7 @@
 
 Unity package that provides editor utilities and code-assist attributes.
 
-Version: 0.0.8
+Version: 0.0.9
 
 ## Features
 - Animation Retarget (`CraidoZ Tools/Animation/Animation Retarget`)
@@ -214,6 +214,8 @@ public int advancedValueByIndex;
 - `ShowIf` with enum names uses the enum label text, so `nameof(MyEnum.Value)` is recommended.
 
 ## Update Log
+- 0.0.9 (2026-12-10)
+  - Fixed a compilation error in Find Missing References on newer Unity versions. Unity 6.4 and later use the EntityId API, and earlier versions use the InstanceID API.
 - 0.0.8 (2026-10-22)
   - Added Strict / Flexible hierarchy modes in Mapping and Review, saved in mapping presets.
     Flexible allows inserted joints, different parent chains and cross-branch mappings while
